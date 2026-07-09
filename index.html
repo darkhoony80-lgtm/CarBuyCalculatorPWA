@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="&#47588;&#51077;&#44228;&#49328;&#44592;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="&#51473;&#44256;&#52264; &#46392;&#47084;&#50857; &#47784;&#48148;&#51068; &#47588;&#51077; &#44228;&#49328;&#44592;">
+  <title>&#51473;&#44256;&#52264; &#47588;&#51077; &#44228;&#49328;&#44592;</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">&#47564;&#50896; &#45800;&#50948;</p>
+        <h1>&#51473;&#44256;&#52264; &#47588;&#51077; &#44228;&#49328;&#44592;</h1>
+      </div>
+      <div class="status-pill" id="offlineStatus">&#50724;&#54532;&#46972;&#51064; &#44032;&#45733;</div>
+    </header>
+
+    <section class="panel input-panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">&#51077;&#47141;</h2>
+
+      <label class="field">
+        <span>&#50696;&#49345; &#49548;&#47588;&#44032;&#44201;</span>
+        <div class="input-wrap">
+          <input id="retailPrice" inputmode="numeric" autocomplete="off" placeholder="&#50696;: 2890">
+          <em>&#47564;&#50896;</em>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>&#51077;&#52272;&#44032;&#44201;</span>
+        <div class="input-wrap required">
+          <input id="bidPrice" inputmode="numeric" autocomplete="off" placeholder="&#54596;&#49688; &#51077;&#47141;">
+          <em>&#47564;&#50896;</em>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>&#49688;&#47532;&#54032;&#49688;</span>
+        <div class="input-wrap">
+          <input id="repairPanels" inputmode="numeric" autocomplete="off" placeholder="&#50696;: 2">
+          <em>&#54032;</em>
+        </div>
+      </label>
+
+      <div class="two-col">
+        <label class="field compact">
+          <span>&#49324;&#47924;&#49892; &#49688;&#49688;&#47308;&#50984;</span>
+          <div class="input-wrap">
+            <input id="officeRate" inputmode="decimal" autocomplete="off" value="1.5">
+            <em>%</em>
+          </div>
+        </label>
+
+        <label class="field compact">
+          <span>&#44256;&#51221;&#48708;&#50857;</span>
+          <div class="input-wrap">
+            <input id="fixedCost" inputmode="numeric" autocomplete="off" value="70">
+            <em>&#47564;&#50896;</em>
+          </div>
+        </label>
+      </div>
+
+      <p class="error" id="errorMessage" role="alert" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="calculateButton" class="primary-button" type="button">&#44228;&#49328;&#54616;&#44592;</button>
+        <button id="resetButton" class="secondary-button" type="button">&#52488;&#44592;&#54868;</button>
+      </div>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">&#44208;&#44284;</h2>
+      <dl class="results">
+        <div><dt>&#52264;&#50529;</dt><dd id="priceGap">0&#47564;&#50896;</dd></div>
+        <div><dt>&#44221;&#47588;&#49688;&#49688;&#47308;</dt><dd id="auctionFee">0&#47564;&#50896;</dd></div>
+        <div><dt>&#47588;&#51077;&#52712;&#46301;&#49464;</dt><dd id="acquisitionTax">0&#47564;&#50896;</dd></div>
+        <div><dt>&#49324;&#47924;&#49892; &#49688;&#49688;&#47308;</dt><dd id="officeFee">0&#47564;&#50896;</dd></div>
+        <div><dt>&#49688;&#47532;&#48708;&#50857;</dt><dd id="repairCost">0&#47564;&#50896;</dd></div>
+        <div><dt>&#52509;&#48708;&#50857;</dt><dd id="totalCost">0&#47564;&#50896;</dd></div>
+        <div class="profit-row"><dt>&#49692;&#49688;&#51061;</dt><dd id="netProfit">0&#47564;&#50896;</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
